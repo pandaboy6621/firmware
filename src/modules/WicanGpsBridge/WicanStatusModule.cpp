@@ -116,7 +116,8 @@ ProcessMessage WicanStatusModule::handleReceived(const meshtastic_MeshPacket &mp
 
     char text[200];
     buildReply(text, sizeof(text));
-    const size_t len = strnlen(text, sizeof(reply->decoded.payload.bytes));
+    static_assert(sizeof(text) <= sizeof(reply->decoded.payload.bytes), "reply must fit one payload");
+    const size_t len = strnlen(text, sizeof(text));
     memcpy(reply->decoded.payload.bytes, text, len);
     reply->decoded.payload.size = len;
     // A DM gets a DM back; a channel broadcast is answered on the same channel
