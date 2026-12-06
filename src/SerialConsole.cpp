@@ -29,7 +29,11 @@
 #define HWCDC_TX_KICK
 #endif
 
-#ifdef RP2040_SLOW_CLOCK
+#ifdef WICAN_GPS_USB_BRIDGE
+// The native USB port carries NMEA for the WiCAN (WicanNmeaOutputModule); the console must stay off it
+#include "modules/WicanGpsBridge/NullConsolePort.h"
+#define Port wicanNullConsolePort
+#elif defined(RP2040_SLOW_CLOCK)
 #define Port Serial2
 #else
 #ifdef USER_DEBUG_PORT // change by WayenWeng
