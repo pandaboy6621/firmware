@@ -131,6 +131,10 @@
 #if defined(HAS_HARDWARE_WATCHDOG)
 #include "watchdog/watchdogThread.h"
 #endif
+#ifdef WICAN_GPS_USB_BRIDGE
+#include "modules/WicanGpsBridge/WicanNmeaOutputModule.h"
+#include "modules/WicanGpsBridge/WicanStatusModule.h"
+#endif
 #if ARCH_PORTDUINO && HAS_TELEMETRY && HAS_SENSOR && !MESHTASTIC_EXCLUDE_ENVIRONMENTAL_SENSOR
 // A Sensors: entry is read only by the telemetry module its Type belongs to; say so when that module is off.
 static void warnUnreadCommandSensors()
@@ -334,6 +338,10 @@ void setupModules()
 #endif
 #if defined(HAS_HARDWARE_WATCHDOG)
     watchdogThread = new WatchdogThread();
+#endif
+#ifdef WICAN_GPS_USB_BRIDGE
+    wicanNmeaOutputModule = new WicanNmeaOutputModule();
+    new WicanStatusModule();
 #endif
     // Anything dropped into src/modules/optional/. Undefined, so compiled away, unless a module is
     // actually present.
